@@ -17,7 +17,8 @@ th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px soli
 th{color:var(--ink2);font-weight:600}code{font-size:.92em}
 nav{font-size:15px;margin-bottom:28px}footer{margin-top:48px;color:var(--ink2);font-size:14px}
 @media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}
-tr{padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}</style>
+tr{padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}
+td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 </head>
 <body>
 <main>
@@ -29,7 +30,7 @@ tr{padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}}
 <h2>Kısaca</h2>
 <ul><li>Belgeleriniz, taramalarınız ve tanınan metinler <strong>yalnızca bu iPhone'da</strong> kalır. Paperline bunları hiçbir sunucuya göndermez.</li><li>Hesap yok, giriş yok, reklam yok. Sizi uygulamalar ve web siteleri arasında izlemeyiz (App Tracking Transparency istenmez, reklam kimliği okunmaz).</li><li>İki şey <strong>yalnızca siz izin verirseniz</strong> açılır: kullanım verisi (Google Analytics) ve kampanya bildirimleri (Firebase Cloud Messaging). İkisi de Ayarlar › Bildirimler ve gizlilik bölümünden her an kapatılabilir.</li></ul>
 <h2>Cihazda kalanlar</h2>
-<table><thead><tr><th>Ne</th><th>Neden</th><th>Nerede</th></tr></thead><tbody><tr><td>Açtığınız ve taradığınız belgeler, klasörler</td><td>Uygulamanın asıl işi</td><td>iPhone'unuzda, uygulamanın kendi klasöründe</td></tr><tr><td>Taramalardan tanınan metin</td><td>Belgelerde arama, ad önerisi</td><td>iPhone'unuzda (Apple Vision ile cihazda tanınır)</td></tr><tr><td>Ayarlar (yazıcı seçimi, dosya adı şablonu, antet bilgileri, görünüm)</td><td>Tercihlerinizi hatırlamak</td><td>iPhone'unuzda</td></tr></tbody></table>
+<table><thead><tr><th>Ne</th><th>Neden</th><th>Nerede</th></tr></thead><tbody><tr><td data-l="Ne">Açtığınız ve taradığınız belgeler, klasörler</td><td data-l="Neden">Uygulamanın asıl işi</td><td data-l="Nerede">iPhone'unuzda, uygulamanın kendi klasöründe</td></tr><tr><td data-l="Ne">Taramalardan tanınan metin</td><td data-l="Neden">Belgelerde arama, ad önerisi</td><td data-l="Nerede">iPhone'unuzda (Apple Vision ile cihazda tanınır)</td></tr><tr><td data-l="Ne">Ayarlar (yazıcı seçimi, dosya adı şablonu, antet bilgileri, görünüm)</td><td data-l="Neden">Tercihlerinizi hatırlamak</td><td data-l="Nerede">iPhone'unuzda</td></tr></tbody></table>
 <p>Bu verileri uygulamayı silerek tamamen silebilirsiniz.</p>
 <h2>İzinler</h2>
 <ul><li><strong>Kamera:</strong> belge taramak için. Görüntüler cihazda işlenir.</li><li><strong>Yerel ağ:</strong> aynı Wi-Fi'daki AirPrint yazıcılarını bulmak ve yazdırmak için. Yazıcı adları ve adresleri cihazdan çıkmaz.</li><li><strong>Face ID:</strong> isterseniz uygulamayı kilitlemek için. Yüz verisine Paperline erişmez; doğrulamayı iOS yapar.</li><li><strong>Bildirimler:</strong> ücretsiz deneme bitmeden bir gün önce hatırlatma (cihazda kurulan yerel bildirim; hiçbir yere veri gitmez) ve, ayrıca onay verdiyseniz, kampanya ve yenilik bildirimleri (aşağıda).</li></ul>
