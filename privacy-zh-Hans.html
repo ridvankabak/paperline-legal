@@ -71,6 +71,7 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <p>Google 如何处理这些数据：Firebase “Privacy and Security”页面 <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a> 和 Google 隐私权政策 <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>。</p>
 <h2>始终开启：匿名步骤统计（Mixpanel）</h2>
 <p>自首次启动起，无论“共享使用数据”开关如何，相同的步骤（例如看过哪一页介绍、是否打开了订阅页面、首次打印）都会通过 Mixpanel（Mixpanel, Inc.）统计。使用 Mixpanel 位于欧盟的服务器；使用 Mixpanel 为每次安装分配的随机 ID（不是 IDFV 或 IDFA），不自动收集事件，也不根据 IP 地址推断位置。绝不发送文稿名称和内容、扫描图像、识别出的文字或打印机信息。目的：了解 App 在哪一步难以使用并加以改进。Mixpanel 如何处理数据：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a>。</p>
+<p>这些步骤是详细的：哪个页面打开了多长时间，使用了哪些按钮和打印选项（例如份数、颜色、纸张尺寸、布局），文件类型和页数，打开文件或打印等步骤用了多长时间以及结果如何（包括打印机报告的任务状态）。事件会附带一个随机的会话编号及其在会话中的顺序发送，以便将一次使用作为整体查看。不会发送您搜索的词语，只发送其长度；分享到其他 App 时，不会发送该 App 的名称。</p>
 <h2>如你允许：优惠和新闻通知（Firebase Cloud Messaging）</h2>
 <p>只有在你允许通知并开启了优惠和新闻通知（首次打印后询问，或在设置中开启）时，你的设备才会在 Firebase Cloud Messaging 注册。注册时会向 Google 发送 Apple 的通知令牌（APNs 令牌）、Firebase 的安装 ID，以及为订阅主题所需的设备型号、语言、时区、iOS 和 App 版本。关闭开关后，你将被移出主题，注册也会被删除。</p>
 <p>打印结果通知与此无关：它们在设备上创建，不会向任何地方发送数据。</p>

@@ -71,6 +71,7 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <p>Google의 데이터 처리 방식: Firebase 'Privacy and Security' 페이지 <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a> 및 Google 개인정보처리방침 <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
 <h2>항상 켜짐: 익명 단계 집계(Mixpanel)</h2>
 <p>첫 실행부터 '사용 데이터 공유' 스위치와 관계없이 같은 단계(예: 어떤 소개 페이지를 봤는지, 구독 화면을 열었는지, 첫 인쇄)가 Mixpanel(Mixpanel, Inc.)로 집계됩니다. Mixpanel의 유럽연합 서버가 사용되고, Mixpanel이 각 설치에 부여하는 무작위 ID(IDFV나 IDFA가 아님)가 사용되며, 이벤트는 자동으로 수집되지 않고 IP 주소로 위치를 추정하지도 않습니다. 문서 이름과 내용, 스캔한 이미지, 인식된 텍스트, 프린터 정보는 전송되지 않습니다. 목적: 앱의 어느 단계가 사용하기 어려운지 파악하고 개선하기 위함입니다. Mixpanel의 데이터 처리 방식: <a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></p>
+<p>이 단계는 자세합니다: 어떤 화면이 얼마 동안 열려 있었는지, 어떤 버튼과 인쇄 옵션(예: 매수, 컬러, 용지 크기, 레이아웃)이 사용되었는지, 파일 형식과 페이지 수, 파일 열기나 인쇄 같은 단계에 걸린 시간과 그 결과(프린터가 알려 주는 작업 상태 포함). 한 번의 사용을 한데 모아 볼 수 있도록 이벤트는 임의의 세션 번호와 세션 안에서의 순서와 함께 전송됩니다. 검색한 단어는 전송되지 않고 길이만 전송되며, 다른 앱으로 공유할 때 그 앱의 이름은 전송되지 않습니다.</p>
 <h2>허용한 경우: 이벤트 및 새 소식 알림(Firebase Cloud Messaging)</h2>
 <p>알림을 허용하고 이벤트 및 새 소식 알림을 켠 경우(첫 인쇄 후 묻거나 설정에서 켬)에만 기기가 Firebase Cloud Messaging에 등록됩니다. 이 등록 시 Apple 알림 토큰(APNs 토큰), Firebase 설치 ID, 그리고 주제 구독을 위한 기기 모델, 언어, 시간대, iOS 및 앱 버전이 Google로 전송됩니다. 스위치를 끄면 주제에서 제외되고 등록이 삭제됩니다.</p>
 <p>인쇄 결과 알림은 이와 별개로, 기기에서 만들어지며 데이터를 전송하지 않습니다.</p>

@@ -71,6 +71,7 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <p>Googleによるデータの取り扱い：Firebaseの「Privacy and Security」ページ <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a> とGoogleプライバシーポリシー <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
 <h2>常に有効：匿名の手順集計（Mixpanel）</h2>
 <p>初回起動から、「利用データを共有」スイッチの状態にかかわらず、同じステップ（例：どの紹介ページを見たか、サブスクリプション画面を開いたか、最初の印刷）がMixpanel（Mixpanel, Inc.）で集計されます。Mixpanelの欧州連合のサーバが使われ、Mixpanelが各インストールに割り当てるランダムなID（IDFVやIDFAではありません）が使われます。イベントの自動収集は行わず、IPアドレスから位置を推定することもありません。書類の名前や内容、スキャン画像、認識されたテキスト、プリンタ情報は送信されません。目的：どのステップでアプリが使いにくいかを把握し、改善するため。Mixpanelによるデータの取り扱い：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></p>
+<p>これらのステップは詳細です：どの画面がどれだけの時間開いていたか、どのボタンや印刷オプション（部数、カラー、用紙サイズ、レイアウトなど）が使われたか、ファイルの種類とページ数、ファイルを開く・印刷するなどのステップにかかった時間とその結果（プリンタが報告するジョブの状態を含む）。1回の利用をまとめて見られるよう、イベントはランダムなセッション番号とセッション内の順番とともに送信されます。検索した語句は送信されず、その長さだけが送信されます。別のアプリに共有した場合、そのアプリの名前は送信されません。</p>
 <h2>許可した場合：キャンペーンとお知らせの通知（Firebase Cloud Messaging）</h2>
 <p>通知を許可し、かつキャンペーンとお知らせの通知をオンにした場合（初回印刷後に確認されるか、設定でオンにします）に限り、デバイスがFirebase Cloud Messagingに登録されます。この登録では、Appleの通知トークン（APNsトークン）、FirebaseのインストールID、トピック登録のためのデバイスのモデル、言語、タイムゾーン、iOSとアプリのバージョンがGoogleに送信されます。スイッチをオフにすると、トピックから外され、登録は削除されます。</p>
 <p>印刷結果の通知はこれとは別で、デバイス上で作成され、データはどこにも送信されません。</p>
