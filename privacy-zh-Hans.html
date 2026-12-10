@@ -58,7 +58,9 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <ul><li><strong>相机：</strong>用于扫描文档。图像在设备上处理。</li><li><strong>本地网络：</strong>用于查找同一 Wi-Fi 中的 AirPrint 打印机并打印。打印机名称和地址不会离开设备。</li><li><strong>面容 ID：</strong>如果你愿意，可用于锁定 App。Phone to Printer 无法访问面部数据，验证由 iOS 完成。</li><li><strong>通知：</strong>在打印完成时告诉你结果（在设备上创建的本地通知，不会向任何地方发送数据），以及在你另行同意时发送优惠和新闻通知（见下文）。</li></ul>
 <h2>购买</h2>
 <p>付款由 Apple 收取。Phone to Printer 看不到你的付款信息；它从 Apple 的 StoreKit 读取你的订阅状态（试用、有效、已过期）。</p>
-<p>为了正确统计订阅和续订，购买记录会发送到 RevenueCat（RevenueCat, Inc.，美国）：RevenueCat 为此次安装分配的随机 ID，以及 StoreKit 的购买和恢复记录（产品、价格、日期）。此外，在相应权限有效期间，会添加其他工具（Meta、Google Analytics、Mixpanel）的随机 ID 用于匹配；只有在你允许 iOS 的“跟踪”请求时，才会添加广告标识符（IDFA）、供应商标识符（IDFV）和 IP 地址。不会发送你的姓名、电子邮件或任何账户。RevenueCat 如何处理数据：<a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>。</p>
+<p>为了正确统计订阅和续订，购买记录会发送到 RevenueCat（RevenueCat, Inc.，美国）：RevenueCat 为此次安装分配的随机 ID，以及 StoreKit 的购买和恢复记录（产品、价格、日期）。此外，在相应权限有效期间，会添加其他工具（Meta、Google Analytics、Mixpanel）的随机 ID 用于匹配。不会发送你的姓名、电子邮件或任何账户。RevenueCat 如何处理数据：<a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>。</p>
+<h2>安装 ID 与大致位置</h2>
+<p>App 会在你的设备上生成一个随机的安装 ID，并保存在设备的钥匙串中；其中不包含姓名、电子邮件或 Apple 账户。Google Analytics、Mixpanel、Firebase Crashlytics 和 RevenueCat 会收到这个 ID，以便把同一安装的步骤、崩溃和购买放在一起查看。App 的语言、版本和订阅状态（免费、试用、Pro）会随之发送。Google Analytics 和 Mixpanel 会根据 IP 地址推断国家或地区、省份和城市；App 从不请求定位权限，也从不读取你的精确位置。Google Analytics 还可能读取供应商标识符（IDFV），RevenueCat 会收到 IDFV 和 IP 地址。只有在你允许 iOS 的“跟踪”请求时，才会读取广告标识符（IDFA）。崩溃报告还包含最近几个步骤的名称，但不包含其内容。</p>
 <h2>崩溃报告和远程设置（Firebase Crashlytics、Remote Config）</h2>
 <p>App 崩溃时，会向 Firebase Crashlytics 发送崩溃报告：错误在代码中发生的位置、设备型号、iOS 和 App 版本、可用内存和磁盘空间等技术信息，以及 Firebase 的安装 ID。报告中不会包含文档名称和内容、识别出的文字或打印机信息。报告保留 90 天。</p>
 <p>借助 Firebase Remote Config，我们无需发布更新即可更改 App 的部分设置（例如某项功能是否开启）。为此，App 会使用 Firebase 的安装 ID、App 版本、语言和国家或地区信息请求当前设置。</p>
@@ -66,11 +68,11 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <h2>始终开启：使用数据（Google Analytics for Firebase）</h2>
 <p>自首次启动起，Google Analytics for Firebase 会收集以下信息：</p>
 <ul><li>查看了哪些步骤和页面（例如你在介绍的第几页离开、是否打开了订阅页面）、你对权限请求的回答（是/否）、购买结果（完成 / 取消）以及会话信息。</li><li>App 内购买事件（产品 ID、名称和价格；来自 Apple 的 StoreKit）。</li><li>Google 为每次安装分配的随机 App ID（app instance ID）。它不会与个人或账户关联。</li><li>根据 IP 地址推断的大致位置（国家 / 城市级别）。Google 以掩码方式使用 IP 地址。</li></ul>
-<p><strong>不发送：</strong>文档名称和内容、扫描图像、识别出的文字、打印机名称和地址、信头信息、广告标识符（IDFA）和供应商标识符（IDFV）。个性化广告已关闭。</p>
+<p><strong>不会发送：</strong> 文档名称和内容、扫描的图像、识别出的文本、打印机名称和地址以及信头信息。</p>
 <p>目的：了解 App 在哪一步不好用并加以改进。保留期限：2 个月。</p>
 <p>Google 如何处理这些数据：Firebase “Privacy and Security”页面 <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a> 和 Google 隐私权政策 <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>。</p>
 <h2>始终开启：匿名步骤统计（Mixpanel）</h2>
-<p>自首次启动起，相同的步骤（例如看过哪一页介绍、是否打开了订阅页面、首次打印）都会通过 Mixpanel（Mixpanel, Inc.）统计。使用 Mixpanel 位于欧盟的服务器；使用 Mixpanel 为每次安装分配的随机 ID（不是 IDFV 或 IDFA），不自动收集事件，也不根据 IP 地址推断位置。绝不发送文稿名称和内容、扫描图像、识别出的文字或打印机信息。目的：了解 App 在哪一步难以使用并加以改进。Mixpanel 如何处理数据：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a>。</p>
+<p>自首次启动起，相同的步骤（例如看过哪一页介绍、是否打开了订阅页面、首次打印）都会通过 Mixpanel（Mixpanel, Inc.）统计。使用 Mixpanel 位于欧盟的服务器，不会自动收集事件。绝不发送文稿名称和内容、扫描图像、识别出的文字或打印机信息。目的：了解 App 在哪一步难以使用并加以改进。Mixpanel 如何处理数据：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a>。</p>
 <p>这些步骤是详细的：哪个页面打开了多长时间，使用了哪些按钮和打印选项（例如份数、颜色、纸张尺寸、布局），文件类型和页数，打开文件或打印等步骤用了多长时间以及结果如何（包括打印机报告的任务状态）。事件会附带一个随机的会话编号及其在会话中的顺序发送，以便将一次使用作为整体查看。不会发送您搜索的词语，只发送其长度；分享到其他 App 时，不会发送该 App 的名称。</p>
 <h2>如你允许：优惠和新闻通知（Firebase Cloud Messaging）</h2>
 <p>只有在你允许通知并开启了优惠和新闻通知（首次打印后询问，或在设置中开启）时，你的设备才会在 Firebase Cloud Messaging 注册。注册时会向 Google 发送 Apple 的通知令牌（APNs 令牌）、Firebase 的安装 ID，以及为订阅主题所需的设备型号、语言、时区、iOS 和 App 版本。关闭开关后，你将被移出主题，注册也会被删除。</p>

@@ -58,7 +58,9 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <ul><li><strong>カメラ：</strong>書類をスキャンするため。画像はデバイス上で処理されます。</li><li><strong>ローカルネットワーク：</strong>同じWi-Fi上のAirPrintプリンタを見つけて印刷するため。プリンタ名やアドレスはデバイスの外に出ません。</li><li><strong>Face ID：</strong>希望する場合にアプリをロックするため。Phone to Printerは顔データにアクセスせず、認証はiOSが行います。</li><li><strong>通知：</strong>印刷が終わったときに結果を知らせるため（デバイス上で作成されるローカル通知で、データはどこにも送信されません）。また、別途同意した場合はキャンペーンやお知らせの通知（下記）。</li></ul>
 <h2>購入</h2>
 <p>支払いはAppleが受け付けます。Phone to Printerは支払い情報を見ることはなく、AppleのStoreKitからサブスクリプションの状態（無料トライアル、有効、期限切れ）を読み取ります。</p>
-<p>サブスクリプションと更新を正しく数えるため、購入記録はRevenueCat（RevenueCat, Inc.、米国）に送信されます：RevenueCatがこのインストールに割り当てるランダムなID、StoreKitの購入と復元の記録（製品、価格、日付）。加えて、該当する許可が続いている間は、照合のためにほかのツール（Meta、Google Analytics、Mixpanel）のランダムなIDが追加されます。広告識別子（IDFA）、ベンダ識別子（IDFV）、IPアドレスは、iOSの「トラッキング」の確認を許可した場合のみ追加されます。氏名、メールアドレス、アカウントは送信されません。RevenueCatによるデータの取り扱い：<a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></p>
+<p>サブスクリプションと更新を正しく数えるため、購入記録はRevenueCat（RevenueCat, Inc.、米国）に送信されます：RevenueCatがこのインストールに割り当てるランダムなID、StoreKitの購入と復元の記録（製品、価格、日付）。加えて、該当する許可が続いている間は、照合のためにほかのツール（Meta、Google Analytics、Mixpanel）のランダムなIDが追加されます。氏名、メールアドレス、アカウントは送信されません。RevenueCatによるデータの取り扱い：<a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a></p>
+<h2>インストールIDとおおよその位置情報</h2>
+<p>アプリはデバイス上でランダムなインストールIDを作成し、デバイスのキーチェーンに保存します。氏名、メールアドレス、Apple Accountは含まれません。Google Analytics、Mixpanel、Firebase Crashlytics、RevenueCatがこのIDを受け取り、1つのインストールのステップ、クラッシュ、購入をまとめて確認できるようにします。あわせて、アプリの言語、バージョン、サブスクリプションの状態（無料、トライアル、Pro）が送信されます。Google AnalyticsとMixpanelはIPアドレスから国、地域、都市を推定します。アプリが位置情報の許可を求めることはなく、正確な位置情報を読み取ることもありません。Google Analyticsはベンダ識別子（IDFV）を読み取ることがあり、RevenueCatはIDFVとIPアドレスを受け取ります。広告識別子（IDFA）は、iOSの「トラッキング」の確認を許可した場合のみ読み取られます。クラッシュレポートには直前のステップの名前も含まれますが、その内容は含まれません。</p>
 <h2>クラッシュレポートとリモート設定（Firebase Crashlytics、Remote Config）</h2>
 <p>アプリがクラッシュすると、Firebase Crashlyticsにクラッシュレポートが送信されます：エラーが起きたコード上の場所、デバイスのモデル、iOSとアプリのバージョン、空きメモリとストレージなどの技術情報、FirebaseのインストールID。書類の名前と内容、認識されたテキスト、プリンタの情報はレポートに含まれません。レポートは90日間保存されます。</p>
 <p>Firebase Remote Configを使うと、アップデートを公開せずにアプリの一部の設定（例：ある機能をオンにするかどうか）を変更できます。そのため、アプリはFirebaseのインストールID、アプリのバージョン、言語、国を付けて最新の設定を問い合わせます。</p>
@@ -66,11 +68,11 @@ td::before{content:attr(data-l) ": ";color:var(--ink2);font-weight:600}}</style>
 <h2>常に有効：利用データ（Google Analytics for Firebase）</h2>
 <p>初回起動から、Google Analytics for Firebaseで次の情報が収集されます：</p>
 <ul><li>表示されたステップと画面（例：紹介画面の何ページ目で離れたか、サブスクリプション画面が開かれたか）、許可の質問への回答（はい／いいえ）、購入結果（完了／キャンセル）、セッション情報。</li><li>アプリ内課金のイベント（製品ID、名前、価格。AppleのStoreKitから）。</li><li>Googleが各インストールに割り当てるランダムなアプリID（app instance ID）。個人やアカウントとは結び付けられません。</li><li>IPアドレスから推定されるおおよその位置（国／都市レベル）。GoogleはIPアドレスをマスクして使用します。</li></ul>
-<p><strong>送信されないもの：</strong>書類の名前と内容、スキャン画像、認識されたテキスト、プリンタ名とアドレス、レターヘッド情報、広告識別子（IDFA）、ベンダ識別子（IDFV）。広告のパーソナライズはオフです。</p>
+<p><strong>送信されないもの：</strong> 書類の名前と内容、スキャンした画像、認識されたテキスト、プリンタの名前とアドレス、レターヘッドの情報。</p>
 <p>目的：アプリのどのステップで使いにくさがあるかを把握し、改善するため。保存期間：2か月。</p>
 <p>Googleによるデータの取り扱い：Firebaseの「Privacy and Security」ページ <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a> とGoogleプライバシーポリシー <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
 <h2>常に有効：匿名の手順集計（Mixpanel）</h2>
-<p>初回起動から、同じステップ（例：どの紹介ページを見たか、サブスクリプション画面を開いたか、最初の印刷）がMixpanel（Mixpanel, Inc.）で集計されます。Mixpanelの欧州連合のサーバが使われ、Mixpanelが各インストールに割り当てるランダムなID（IDFVやIDFAではありません）が使われます。イベントの自動収集は行わず、IPアドレスから位置を推定することもありません。書類の名前や内容、スキャン画像、認識されたテキスト、プリンタ情報は送信されません。目的：どのステップでアプリが使いにくいかを把握し、改善するため。Mixpanelによるデータの取り扱い：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></p>
+<p>初回起動から、同じステップ（例：どの紹介ページを見たか、サブスクリプション画面を開いたか、最初の印刷）がMixpanel（Mixpanel, Inc.）で集計されます。Mixpanelの欧州連合のサーバを使用し、イベントが自動的に収集されることはありません。書類の名前や内容、スキャン画像、認識されたテキスト、プリンタ情報は送信されません。目的：どのステップでアプリが使いにくいかを把握し、改善するため。Mixpanelによるデータの取り扱い：<a href="https://mixpanel.com/legal/privacy-policy/">https://mixpanel.com/legal/privacy-policy/</a></p>
 <p>これらのステップは詳細です：どの画面がどれだけの時間開いていたか、どのボタンや印刷オプション（部数、カラー、用紙サイズ、レイアウトなど）が使われたか、ファイルの種類とページ数、ファイルを開く・印刷するなどのステップにかかった時間とその結果（プリンタが報告するジョブの状態を含む）。1回の利用をまとめて見られるよう、イベントはランダムなセッション番号とセッション内の順番とともに送信されます。検索した語句は送信されず、その長さだけが送信されます。別のアプリに共有した場合、そのアプリの名前は送信されません。</p>
 <h2>許可した場合：キャンペーンとお知らせの通知（Firebase Cloud Messaging）</h2>
 <p>通知を許可し、かつキャンペーンとお知らせの通知をオンにした場合（初回印刷後に確認されるか、設定でオンにします）に限り、デバイスがFirebase Cloud Messagingに登録されます。この登録では、Appleの通知トークン（APNsトークン）、FirebaseのインストールID、トピック登録のためのデバイスのモデル、言語、タイムゾーン、iOSとアプリのバージョンがGoogleに送信されます。スイッチをオフにすると、トピックから外され、登録は削除されます。</p>
